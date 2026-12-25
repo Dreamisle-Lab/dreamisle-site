@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>(function(){try{var t=localStorage.getItem('dreamisle-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>梦想屿 Dreamisle —— 漂在梦海上的屿群 | Minecraft 肉鸽 × 大世界 MMO 服务器</title>
+    <meta
+      name="description"
+      content="漂在梦海上的屿群，等你拔锚启程。Java 1.21.4 肉鸽副本 + 常驻大世界 + 赛季航程，永久免费；查看服务器实时状态，提交入驻申请。"
+    />
+    <meta property="og:title" content="梦想屿 Dreamisle —— 漂在梦海上的屿群 | Minecraft 肉鸽 × 大世界 MMO 服务器" />
+    <meta property="og:description" content="漂在梦海上的屿群，等你拔锚启程。Java 1.21.4 肉鸽 + 大世界 MMO，免费游玩。" />
+    <!-- OG 分享图占位：正式上线后替换为真实域名下的绝对地址 -->
+    <meta property="og:image" content="https://dreamisle.top/img/logo-dreamisle-cn.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
+    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <span class="brand-name">梦想屿</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="10" height="2"/><rect x="1" y="5" width="10" height="2"/><rect x="1" y="8" width="10" height="2"/></g></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="./index.html" aria-current="page">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html">常见问题</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-moon" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="2" y="4" width="1" height="4"/><rect x="2" y="8" width="2" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="4" y="10" width="4" height="1"/></g></svg>
+            <svg class="icon-sun" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="5" y="0" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="0" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="1" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/></g></svg>
+          </button>
+          <a class="nav-cta" href="./join.html">加入我们</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 品牌区 -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="hero-kicker">Minecraft Java 1.21.4 · 肉鸽 × 大世界 MMO</p>
+          <h1 class="hero-title">梦想屿 <span class="hero-title-en">Dreamisle</span></h1>
+          <p class="hero-slogan">漂在梦海上的屿群，等你拔锚启程</p>
+          <p class="hero-desc">
+            在这里，每一次出海都是新的冒险：即时肉鸽副本、常驻大世界探索、赛季制旅程——全部免费。
+          </p>
+          <canvas id="hero-scene" width="400" height="210" role="img" aria-label="像素风占位插画：梦海上的悬浮方块岛与灯塔"></canvas>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./join.html">申请加入</a>
+            <button class="btn btn-ghost" type="button" data-copy="dreamisle.top:25590">
+              复制服务器地址
+            </button>
+          </div>
+          <p class="hero-address">
+            服务器地址：<code id="server-address" class="copyable">dreamisle.top:25590</code>
+          </p>
+          <!-- 服务器实时状态条（status.js 轮询 mcsrvstat.us；失败时降级为「状态获取中…」不破坏布局） -->
+          <div class="server-status mc-panel" id="server-status" data-state="loading">
+            <p class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-state" role="status" data-status-state>状态获取中…</span>
+            </p>
+            <dl class="status-stats">
+              <div class="status-stat"><dt>在线玩家</dt><dd data-status-players>——</dd></div>
+              <div class="status-stat"><dt>服务器版本</dt><dd data-status-version>——</dd></div>
+            </dl>
+            <p class="status-hint" data-status-hint hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 核心卖点四条 -->
+      <section class="features">
+        <div class="container">
+          <h2 class="section-title">为什么是梦想屿？</h2>
+          <ul class="feature-grid" role="list">
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="#6f5bd8"/><rect x="2" y="2" width="8" height="8" fill="#a793e3"/><g fill="#f4f1ff"><rect x="3" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="3" y="7" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/></g></svg></span>
+              <h3>即时性肉鸽 · 三模式</h3>
+              <p>
+                爬塔闯关、无尽挑战、死亡掉落三种肉鸽模式随开随玩，每波敌袭前「三选一」词条，局局都是新构筑。
+              </p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="8" y="1" width="3" height="1" fill="#8d99cf"/><rect x="2" y="4" width="8" height="1" fill="#7ec850"/><rect x="2" y="5" width="8" height="1" fill="#5d9c3b"/><rect x="2" y="6" width="8" height="2" fill="#7a5230"/><rect x="3" y="8" width="6" height="1" fill="#4a3f7d"/><rect x="4" y="9" width="4" height="1" fill="#332a5c"/><rect x="5" y="10" width="2" height="1" fill="#2b2350"/></svg></span>
+              <h3>常驻梦海大世界</h3>
+              <p>
+                主城、生态带与地标副本同图共存——大地图常驻开放，下线回来，世界还在原地等你。
+              </p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 12 12"><g fill="#4f6fd8"><rect x="5" y="0" width="2" height="1"/><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="6" height="1"/><rect x="2" y="3" width="8" height="1"/><rect x="1" y="4" width="10" height="2"/><rect x="2" y="6" width="8" height="1"/><rect x="3" y="7" width="6" height="1"/><rect x="4" y="8" width="4" height="1"/><rect x="5" y="9" width="2" height="1"/></g><rect x="5" y="4" width="2" height="2" fill="#dfe8ff"/></svg></span>
+              <h3>赛季制旅程</h3>
+              <p>
+                8~10 周一个赛季，如梦潮涨落：季末收获结算、举行离港仪式，然后拔锚启程，驶向下一座屿。
+              </p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="1" y="3" width="10" height="8" fill="#7a5230"/><g fill="#5f3f26"><rect x="3" y="6" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/></g><rect x="1" y="1" width="10" height="2" fill="#5d9c3b"/><rect x="1" y="1" width="10" height="1" fill="#7ec850"/><g fill="#5d9c3b"><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="9" y="3" width="1" height="1"/></g></svg></span>
+              <h3>F2P 免费游玩</h3>
+              <p>
+                永久免费入场，无 Pay-to-Win。你只需要带上一颗冒险的心和一把木镐。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 最新动态：changelog.js 读取 public/changelog.json 展示最近 3 条 -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">最新动态</h2>
+          <div id="latest-changelog" class="changelog-grid" aria-live="polite"></div>
+          <p class="latest-more"><a class="btn btn-ghost" href="./changelog.html">查看全部动态</a></p>
+        </div>
+      </section>
+
+      <!-- 连接信息 + 行动引导 -->
+      <section class="cta">
+        <div class="container cta-inner">
+          <h2>准备好拔锚了吗？</h2>
+          <p>
+            服务器地址：<code class="copyable">dreamisle.top:25590</code>（Java 版 1.21.4）。
+            新岛民需通过入驻申请，管理员审核后会为你开通白名单。
+          </p>
+          <a class="btn btn-primary" href="./join.html">填写加入申请</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-qr">
+          <div class="qr-placeholder" role="img" aria-label="QQ 群二维码占位图">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="3" height="3"/><rect x="8" y="1" width="3" height="3"/><rect x="1" y="8" width="3" height="3"/><rect x="5" y="4" width="2" height="2"/><rect x="9" y="7" width="2" height="2"/><rect x="4" y="9" width="2" height="2"/></g></svg>
+          </div>
+          <p class="qr-caption">扫码加群（二维码占位，上线前替换为真实图片）</p>
+        </div>
+        <nav aria-label="页脚导航" class="footer-nav">
+          <a href="./index.html">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html">常见问题</a>
+          <a href="./join.html">加入我们</a>
+        </nav>
+        <p class="footer-meta">本站托管于境外服务。</p>
+        <p class="footer-credit">服务器状态数据由 <a href="https://mcsrvstat.us/" rel="noopener" target="_blank">mcsrvstat.us</a> 提供</p>
+        <p>© <span data-year>2026</span> 梦想屿 Dreamisle · Dreamisle-Lab</p>
+        <p class="footer-note">本站为骨架版本，文案与功能以正式上线口径为准。梦想屿与 Mojang / Microsoft 无关。</p>
+      </div>
+    </footer>
+
+    <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/changelog.js" defer></script>
+    <script src="./scripts/scene.js" defer></script>
+    <script src="./scripts/status.js" defer></script>
+    <script src="./scripts/theme.js" defer></script>
+    <script src="./scripts/sfx.js" defer></script>
+  </body>
+</html>

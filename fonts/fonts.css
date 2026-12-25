@@ -1,0 +1,24 @@
+/* ============================================================
+   梦想屿官网 · 本地像素字体声明
+   - 相对路径引用，file:// 直开与任意子路径托管均可用（不走 CDN）
+   - 均为 SIL OFL 1.1 开源协议，许可文本见同目录：
+     OFL-PixelifySans.txt / OFL-FusionPixel.txt（来源登记见 README）
+   ============================================================ */
+
+/* 拉丁像素字：标题与按钮的英文/数字（可变字重 400–700） */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url("PixelifySans[wght].ttf") format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 中文像素字：缝合像素 12px 比例模式 · 简体中文子集（单字重） */
+@font-face {
+  font-family: 'Fusion Pixel 12px Proportional';
+  src: url('fusion-pixel-12px-proportional-zh_hans.otf.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

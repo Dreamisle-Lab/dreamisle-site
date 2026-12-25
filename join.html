@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>(function(){try{var t=localStorage.getItem('dreamisle-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>加入我们：入驻申请与白名单开通 | 梦想屿 Dreamisle</title>
+    <meta name="description" content="提交入驻申请（昵称 / QQ / 手机号），管理员审核通过后为你开通白名单——梦想屿永久免费，欢迎新渡梦人登船。" />
+    <meta property="og:title" content="加入我们 · 梦想屿 Dreamisle" />
+    <meta property="og:description" content="填写梦想屿服务器入驻申请表单，管理员审核后将为你开通白名单。" />
+    <!-- OG 分享图占位：正式上线后替换为真实域名下的绝对地址 -->
+    <meta property="og:image" content="https://dreamisle.top/img/logo-dreamisle-cn.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
+    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <span class="brand-name">梦想屿</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="10" height="2"/><rect x="1" y="5" width="10" height="2"/><rect x="1" y="8" width="10" height="2"/></g></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="./index.html">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html">常见问题</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-moon" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="2" y="4" width="1" height="4"/><rect x="2" y="8" width="2" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="4" y="10" width="4" height="1"/></g></svg>
+            <svg class="icon-sun" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="5" y="0" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="0" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="1" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/></g></svg>
+          </button>
+          <a class="nav-cta" href="./join.html" aria-current="page">加入我们</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1>加入我们</h1>
+          <p class="page-hero-desc">填写下面的入驻申请，管理员审核后会通过你留下的联系方式开通白名单。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container form-container">
+          <p class="form-note">
+            💡 提示：在线提交需启动后端服务（本地开发运行 <code>npm run dev:all</code>）；直接双击打开本页时无法连接后端，但表单校验交互可正常体验。
+          </p>
+          <!-- 申请表单：前端完整校验 + 提交状态提示；服务端会做二次校验 -->
+          <form id="apply-form" class="apply-form" novalidate>
+            <div class="form-field">
+              <label for="nickname">玩家昵称 <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="nickname"
+                name="nickname"
+                required
+                maxlength="24"
+                autocomplete="nickname"
+                placeholder="你在 Minecraft 里的名字"
+              />
+              <p class="field-error" data-error-for="nickname" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="qq">QQ 号 <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="qq"
+                name="qq"
+                required
+                inputmode="numeric"
+                maxlength="12"
+                placeholder="用于联系与拉群，5~12 位数字"
+              />
+              <p class="field-error" data-error-for="qq" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">手机号 <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="11 位大陆手机号，仅管理员可见"
+              />
+              <p class="field-error" data-error-for="phone" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="play-time">期望游玩时间（选填）</label>
+              <select id="play-time" name="playTime">
+                <option value="">请选择…</option>
+                <option value="工作日晚上">工作日晚上</option>
+                <option value="工作日下午">工作日下午</option>
+                <option value="周末全天">周末全天</option>
+                <option value="寒暑假全天">寒暑假全天</option>
+                <option value="时间不固定">时间不固定</option>
+              </select>
+              <p class="field-error" data-error-for="playTime" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="reason">申请理由（选填）</label>
+              <textarea
+                id="reason"
+                name="reason"
+                rows="5"
+                maxlength="500"
+                placeholder="想怎么玩、之前的游戏经历、想和谁一起玩……随便聊聊（500 字以内）"
+              ></textarea>
+              <p class="field-hint"><span data-count-for="reason">0</span>/500</p>
+              <p class="field-error" data-error-for="reason" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-submit-btn>提交申请</button>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <!-- 提交成功后展示（默认隐藏） -->
+          <div class="form-success" data-form-success hidden tabindex="-1">
+            <h2>🎉 申请已提交！</h2>
+            <p>
+              我们已收到你的入驻申请，管理员会尽快通过你留下的 QQ / 手机号与你联系。
+              请留意消息，保持联系方式畅通。
+            </p>
+            <button class="btn btn-ghost" type="button" data-reset-form>再填一份</button>
+          </div>
+
+          <!-- 个人信息收集告知声明（占位模板） -->
+          <aside class="privacy-notice" aria-labelledby="privacy-title">
+            <h2 id="privacy-title">个人信息收集告知声明</h2>
+            <p class="privacy-badge">
+              ⚠️ 占位模板：以下文案为骨架版占位内容，正式上线前需法务确认口径后替换。
+            </p>
+
+            <h3>一、收集目的</h3>
+            <p>
+              我们仅收集为你开通服务器白名单及审核联系所必需的信息：玩家昵称用于游戏内身份识别；
+              QQ 号与手机号用于审核结果通知与必要时的联络（占位，具体以正式声明为准）。
+            </p>
+
+            <h3>二、保密承诺</h3>
+            <p>
+              你提交的信息仅由梦想屿管理员团队在审核与运营范围内使用，不会向任何第三方出售、提供或公开；
+              未经你的同意，不会用于本声明之外的用途（占位）。
+            </p>
+
+            <h3>三、未成年人保护提示</h3>
+            <p>
+              若你是未满 18 周岁的未成年人，请在监护人知情并同意后提交申请；我们不收集与入驻无关的个人信息，
+              也不会在游戏之外向未成年人索取多余信息（占位）。监护人可通过页面下方联系方式行使查阅、更正、删除权利。
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-qr">
+          <div class="qr-placeholder" role="img" aria-label="QQ 群二维码占位图">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="3" height="3"/><rect x="8" y="1" width="3" height="3"/><rect x="1" y="8" width="3" height="3"/><rect x="5" y="4" width="2" height="2"/><rect x="9" y="7" width="2" height="2"/><rect x="4" y="9" width="2" height="2"/></g></svg>
+          </div>
+          <p class="qr-caption">扫码加群（二维码占位，上线前替换为真实图片）</p>
+        </div>
+        <nav aria-label="页脚导航" class="footer-nav">
+          <a href="./index.html">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html">常见问题</a>
+          <a href="./join.html">加入我们</a>
+        </nav>
+        <p class="footer-meta">本站托管于境外服务。</p>
+        <p class="footer-credit">服务器状态数据由 <a href="https://mcsrvstat.us/" rel="noopener" target="_blank">mcsrvstat.us</a> 提供</p>
+        <p>© <span data-year>2026</span> 梦想屿 Dreamisle · Dreamisle-Lab</p>
+        <p class="footer-note">表单数据仅存储于服务器运营方自有数据库，提交即表示你已阅读上方告知声明（占位）。梦想屿与 Mojang / Microsoft 无关。</p>
+      </div>
+    </footer>
+
+    <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/form.js" defer></script>
+    <script src="./scripts/theme.js" defer></script>
+    <script src="./scripts/sfx.js" defer></script>
+  </body>
+</html>

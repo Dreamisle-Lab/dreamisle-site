@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>(function(){try{var t=localStorage.getItem('dreamisle-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>常见问题 FAQ：连接、白名单与玩法 · 梦想屿 Dreamisle</title>
+    <meta
+      name="description"
+      content="新渡梦人常见问题一次说清：Java 版连接方式、白名单申请流程、连不上服务器排查、基岩版支持与收费说明。"
+    />
+    <meta property="og:title" content="常见问题 FAQ · 梦想屿 Dreamisle" />
+    <meta property="og:description" content="连接方式、白名单申请、连不上排查与收费说明，一次说清。" />
+    <!-- OG 分享图占位：正式上线后替换为真实域名下的绝对地址 -->
+    <meta property="og:image" content="https://dreamisle.top/img/logo-dreamisle-cn.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
+    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
+    <link
+      rel="preload"
+      href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <span class="brand-name">梦想屿</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="10" height="2"/><rect x="1" y="5" width="10" height="2"/><rect x="1" y="8" width="10" height="2"/></g></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="./index.html">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html" aria-current="page">常见问题</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-moon" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="2" y="4" width="1" height="4"/><rect x="2" y="8" width="2" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="4" y="10" width="4" height="1"/></g></svg>
+            <svg class="icon-sun" viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="5" y="0" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="0" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="1" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/></g></svg>
+          </button>
+          <a class="nav-cta" href="./join.html">加入我们</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1>常见问题</h1>
+          <p class="page-hero-desc">新渡梦人登船前，这里把最常被问到的事一次说清。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="faq-list">
+            <!-- 原生 details/summary 手风琴：零 JS、键盘与读屏天然可用 -->
+            <details class="faq-card mc-panel" open>
+              <summary>怎么进梦海玩？</summary>
+              <div class="faq-answer">
+                <p>
+                  梦想屿是 <strong>Java 版 1.21.4</strong> 服务器。在启动器「添加服务器」中填入地址
+                  <code class="copyable">dreamisle.top:25590</code>，通过白名单审核后即可登岛：
+                  即时肉鸽副本、常驻梦海大世界与赛季航程，全部免费。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-card mc-panel">
+              <summary>白名单怎么申请？</summary>
+              <div class="faq-answer">
+                <p>
+                  两条路径任选：① 在官网<a href="./join.html">「加入我们」页</a>提交入驻申请；② 扫描页脚二维码加入 QQ 群后申请。
+                  审批通常约 <strong>X 小时</strong><span class="placeholder-note">占位数字 · 待运营确认</span>，通过后按你留下的联系方式通知。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-card mc-panel">
+              <summary>连不上服务器怎么办？</summary>
+              <div class="faq-answer">
+                <p>先查三件套，九成问题都能解决：</p>
+                <p>
+                  ① <strong>版本</strong>——必须为 Java 版 1.21.4（基岩版或未适配客户端无法连接）；<br />
+                  ② <strong>网络</strong>——检查本地网络，或调整代理 / 加速器设置后重试；<br />
+                  ③ <strong>白名单</strong>——确认已通过审核（还没申请见上一条）。
+                </p>
+                <p>仍不行时，把报错截图发到 QQ 群，管理员帮你排查。</p>
+              </div>
+            </details>
+
+            <details class="faq-card mc-panel">
+              <summary>支持基岩版（手机 / 主机）吗？</summary>
+              <div class="faq-answer">
+                <p>暂不支持。梦想屿目前是纯 Java 版服务器；若未来开放基岩版接入，会第一时间在<a href="./changelog.html">「服务器动态」</a>公告。</p>
+              </div>
+            </details>
+
+            <details class="faq-card mc-panel">
+              <summary>有没有充值或付费内容？</summary>
+              <div class="faq-answer">
+                <p>
+                  当前全部玩法内容<strong>永久免费</strong>（F2P），测试期没有任何收费项目，也不做 Pay-to-Win。
+                  <span class="placeholder-note">商业模式尚在规划 · 占位口径</span>后续若有调整，会提前在「服务器动态」公告。
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <p class="latest-more"><a class="btn btn-primary" href="./join.html">准备就绪？提交入驻申请</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-qr">
+          <div class="qr-placeholder" role="img" aria-label="QQ 群二维码占位图：上线前替换为真实图片">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="3" height="3"/><rect x="8" y="1" width="3" height="3"/><rect x="1" y="8" width="3" height="3"/><rect x="5" y="4" width="2" height="2"/><rect x="9" y="7" width="2" height="2"/><rect x="4" y="9" width="2" height="2"/></g></svg>
+          </div>
+          <p class="qr-caption">扫码加群（二维码占位，上线前替换为真实图片）</p>
+        </div>
+        <nav aria-label="页脚导航" class="footer-nav">
+          <a href="./index.html">首页</a>
+          <a href="./play.html">玩法介绍</a>
+          <a href="./changelog.html">服务器动态</a>
+          <a href="./faq.html">常见问题</a>
+          <a href="./join.html">加入我们</a>
+        </nav>
+        <p class="footer-meta">本站托管于境外服务。</p>
+        <p class="footer-credit">服务器状态数据由 <a href="https://mcsrvstat.us/" rel="noopener" target="_blank">mcsrvstat.us</a> 提供</p>
+        <p>© <span data-year>2026</span> 梦想屿 Dreamisle · Dreamisle-Lab</p>
+        <p class="footer-note">本站为骨架版本，文案与功能以正式上线口径为准。梦想屿与 Mojang / Microsoft 无关。</p>
+      </div>
+    </footer>
+
+    <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/theme.js" defer></script>
+    <script src="./scripts/sfx.js" defer></script>
+  </body>
+</html>
