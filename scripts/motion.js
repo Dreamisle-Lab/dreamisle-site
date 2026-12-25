@@ -59,9 +59,10 @@
   for (let i = 0; i < COUNT; i++) {
     const block = document.createElement('span')
     block.className = 'ambient-block ' + VARIANTS[i % VARIANTS.length]
-    // 确定性散布：偏向画面边缘，避免遮挡中部文字区域
+    // 确定性散布：横向靠边、纵向避开上部 1/3（导航与 Hero 文字区背后保持安静），
+    // 主要活动在中下部实体卡片背后的空隙
     block.style.left = 3 + ((i * 37) % 94) + '%'
-    block.style.top = (i * 53) % 88 + '%'
+    block.style.top = 34 + ((i * 53) % 56) + '%'
     block.style.animationDuration = 48 + ((i * 13) % 48) + 's' // 48~95s 极慢速
     block.style.animationDelay = -((i * 7) % 40) + 's' // 负延迟错开相位
     layer.appendChild(block)
