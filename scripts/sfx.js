@@ -1,10 +1,16 @@
-// 梦想屿音频模块（第七轮）：8-bit 音效默认开 + 程序化合成背景音乐（零素材文件）。
+// 梦想屿音频模块（第七轮；第十四轮补跨页自动续播）：8-bit 音效默认开 + 程序化合成背景音乐。
 //
-// 浏览器自动播放策略是硬约束：AudioContext 必须在首次用户手势回调内同步创建/恢复，
-// 因此首次访问在解锁前不会有任何声音与控制台告警；解锁后音效与 BGM 即刻生效。
-// 偏好经 localStorage 持久化（跨页保持）；主题切换不影响音频状态。
+// 浏览器自动播放策略是硬约束：首次访问的 AudioContext 必须在用户手势回调内创建/恢复。
+// 解锁成功后写入 localStorage 标记，配合浏览器的 sticky user activation（同源跳转后
+// 本标签页已交互过则允许新文档直接启动音频），实现 MPA 跨页 BGM 自动续播；
+// 被浏览器拒绝时降级显示「点击恢复音乐」芯片，等下一次真实手势重试。
 (() => {
-  const STORAGE = { sfx: 'dreamisle-sfx', bgm: 'dreamisle-bgm', volume: 'dreamisle-volume' }
+  const STORAGE = {
+    sfx: 'dreamisle-sfx',
+    bgm: 'dreamisle-bgm',
+    volume: 'dreamisle-volume',
+    unlocked: 'dreamisle-audio-unlocked' // 第十四轮：跨页续播标记（本标签页内至少交互过一次）
+  }
 
   function readPref(key, fallback) {
     try {
@@ -24,6 +30,7 @@
 
   let sfxEnabled = readPref(STORAGE.sfx, 'on') === 'on'
   let bgmEnabled = readPref(STORAGE.bgm, 'on') === 'on'
+  const wasUnlockedBefore = readPref(STORAGE.unlocked, '') === '1' // 加载时是否已解锁过（用于续播判定）
   // 默认音量 70%（第十一轮：原 40% 经平方曲线衰减后整体响度偏低；顺带修复用户存 0 被误判回默认的边界问题）
   const DEFAULT_VOLUME = 70
   const storedVolume = Number(readPref(STORAGE.volume, String(DEFAULT_VOLUME)))
@@ -200,17 +207,48 @@
     blip(440, 0.06, 0.13, 0.05)
   })
 
-  /* ---------- 首次手势解锁：必须在手势回调内同步创建 AudioContext（iOS 要求） ---------- */
-  function onFirstGesture() {
-    window.removeEventListener('pointerdown', onFirstGesture, true)
-    window.removeEventListener('keydown', onFirstGesture, true)
+  /* ---------- 「点击恢复音乐」降级芯片（自动续播被拒时显示） ---------- */
+  let resumeChip = null
+
+  function showResumeChip() {
+    if (resumeChip) return
+    // head-async 场景下脚本可能早于 body 解析执行：延迟到 DOM 就绪再注入
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', showResumeChip, { once: true })
+      return
+    }
+    resumeChip = document.createElement('button')
+    resumeChip.type = 'button'
+    // audio-resume-chip：固定右下角、置于顶栏控制芯片组之下的浮动位置
+    resumeChip.className = 'audio-chip audio-resume-chip'
+    resumeChip.textContent = '♪ 点击恢复音乐'
+    resumeChip.addEventListener('click', () => {
+      // 真实手势回调内同步重试（iOS 要求）；成功后由 hideResumeChip 移除
+      tryToUnlock(true).catch(() => {})
+    })
+    document.body.appendChild(resumeChip)
+  }
+
+  function hideResumeChip() {
+    if (resumeChip) {
+      resumeChip.remove()
+      resumeChip = null
+    }
+  }
+
+  /* ---------- 音频图创建（幂等，防跨页重试叠加） ---------- */
+  // 演示/自测钩子：?audio=blocked 强制 resume 被拒，用于验证降级芯片路径（与 ?status= 同风格）
+  const demoBlocked = new URLSearchParams(location.search).get('audio') === 'blocked'
+
+  function initAudioGraph() {
     const AC = window.AudioContext || window.webkitAudioContext
-    if (!AC) return
+    if (!AC) return false
     try {
       ctx = new AC()
     } catch {
-      return
+      return false
     }
+    if (demoBlocked) ctx.resume = () => Promise.reject(new Error('demo: autoplay blocked'))
     masterGain = ctx.createGain()
     masterGain.connect(ctx.destination)
     // 音效链：blip → sfxBus → 低通（去方波刺耳谐波）→ 总音量
@@ -225,16 +263,59 @@
     bgmBus = ctx.createGain()
     bgmBus.gain.value = 0.0001
     bgmBus.connect(masterGain)
+    return true
+  }
 
-    unlocked = true
-    applyMaster(true)
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {})
-    if (bgmEnabled) startBgm()
-    markInteraction() // 解锁手势本身也算一次交互
+  /* ---------- 解锁：手势内同步调用，或粘性激活下自动调用 ---------- */
+  function tryToUnlock(fromGesture) {
+    if (unlocked) {
+      hideResumeChip()
+      return Promise.resolve(true)
+    }
+    if (!ctx && !initAudioGraph()) return Promise.resolve(false)
+
+    const activate = () => {
+      unlocked = true
+      writePref(STORAGE.unlocked, '1') // 记录本标签页已解锁，供后续跳页自动续播
+      hideResumeChip()
+      applyMaster(true)
+      markInteraction()
+      if (bgmEnabled) startBgm()
+    }
+
+    // resume 成功即视为解锁；被拒（浏览器策略仍不放行）则保留降级芯片
+    const attempt = ctx.state === 'running' ? Promise.resolve() : ctx.resume()
+    return attempt.then(
+      () => {
+        activate()
+        return true
+      },
+      () => {
+        if (fromGesture) showResumeChip() // 手势也被拒：提示用户稍后再试
+        return false
+      }
+    )
+  }
+
+  /* ---------- 首次手势监听（跨页续播失败时的兜底入口） ---------- */
+  function onFirstGesture() {
+    window.removeEventListener('pointerdown', onFirstGesture, true)
+    window.removeEventListener('keydown', onFirstGesture, true)
+    tryToUnlock(true).catch(() => {})
   }
 
   window.addEventListener('pointerdown', onFirstGesture, true)
   window.addEventListener('keydown', onFirstGesture, true)
+
+  /* ---------- 跨页自动续播（第十四轮核心）：本标签页解锁过 + BGM 开 → 加载即续 ---------- */
+  if (wasUnlockedBefore && bgmEnabled) {
+    // sticky user activation：同源跳转且本标签页交互过，resume() 通常直接放行；
+    // 被拒则显示降级芯片等真实手势（首次手势监听器始终在位兜底）。
+    // 注意 resume() promise 可能长期挂起（浏览器不放行时），不阻塞任何 UI。
+    tryToUnlock(false).then((ok) => {
+      if (!ok) showResumeChip()
+    })
+  }
 
   /* ---------- 闲置检测：无交互 30s 自动淡出 BGM，回到页面即恢复 ---------- */
   function markInteraction() {
@@ -345,7 +426,13 @@
     themeBtn.before(group)
   }
 
-  buildControls()
+  // 控制芯片注入需要 DOM；script 现置于 <head async>（第十四轮压缩跳页空窗），
+  // 执行时机可能早于 body 解析完成，故做 readyState 守卫。
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildControls, { once: true })
+  } else {
+    buildControls()
+  }
 
   // 测试钩子（只读为主）：验证脚本可检查解锁状态而不触发音频
   window.__dreamAudio = {
