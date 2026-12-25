@@ -17,11 +17,10 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
-    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
-    <link rel="stylesheet" href="./fonts/fonts.css" />
-    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+    <link rel="preload" href="./assets/PixelifySans_wght_-lrcDQVzA.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./assets/fusion-pixel-12px-proportional-zh_hans.otf-GgeyiBsk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="./assets/logo-dreamisle-cn-BMrFt0RX.png" />
+    <link rel="stylesheet" crossorigin href="./assets/main-5uBW1cW0.css">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -29,7 +28,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./index.html">
-          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <img src="./assets/logo-dreamisle-cn-BMrFt0RX.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
           <span class="brand-name">梦想屿</span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
@@ -51,7 +50,7 @@
 
     <main id="main">
       <!-- 品牌区 -->
-      <section class="hero">
+      <section data-reveal class="hero">
         <div class="container hero-inner">
           <p class="hero-kicker">Minecraft Java 1.21.4 · 肉鸽 × 大世界 MMO</p>
           <h1 class="hero-title">梦想屿 <span class="hero-title-en">Dreamisle</span></h1>
@@ -85,7 +84,7 @@
       </section>
 
       <!-- 核心卖点四条 -->
-      <section class="features">
+      <section data-reveal class="features">
         <div class="container">
           <h2 class="section-title">为什么是梦想屿？</h2>
           <ul class="feature-grid" role="list">
@@ -122,7 +121,7 @@
       </section>
 
       <!-- 最新动态：changelog.js 读取 public/changelog.json 展示最近 3 条 -->
-      <section class="section">
+      <section data-reveal class="section">
         <div class="container">
           <h2 class="section-title">最新动态</h2>
           <div id="latest-changelog" class="changelog-grid" aria-live="polite"></div>
@@ -131,7 +130,7 @@
       </section>
 
       <!-- 连接信息 + 行动引导 -->
-      <section class="cta">
+      <section data-reveal class="cta">
         <div class="container cta-inner">
           <h2>准备好拔锚了吗？</h2>
           <p>
@@ -166,6 +165,7 @@
     </footer>
 
     <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/motion.js" defer></script>
     <script src="./scripts/changelog.js" defer></script>
     <script src="./scripts/scene.js" defer></script>
     <script src="./scripts/status.js" defer></script>

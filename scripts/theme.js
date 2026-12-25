@@ -30,6 +30,12 @@
   apply(currentTheme(), false)
 
   btn.addEventListener('click', () => {
+    // 300ms 交叉淡化（prefers-reduced-motion 下跳过，直接切换）
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduce) {
+      root.classList.add('theme-crossfade')
+      setTimeout(() => root.classList.remove('theme-crossfade'), 360)
+    }
     apply(currentTheme() === 'light' ? 'dark' : 'light', true)
   })
 

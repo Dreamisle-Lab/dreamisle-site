@@ -17,11 +17,10 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
-    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
-    <link rel="stylesheet" href="./fonts/fonts.css" />
-    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+    <link rel="preload" href="./assets/PixelifySans_wght_-lrcDQVzA.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./assets/fusion-pixel-12px-proportional-zh_hans.otf-GgeyiBsk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="./assets/logo-dreamisle-cn-BMrFt0RX.png" />
+    <link rel="stylesheet" crossorigin href="./assets/main-5uBW1cW0.css">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -29,7 +28,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./index.html">
-          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <img src="./assets/logo-dreamisle-cn-BMrFt0RX.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
           <span class="brand-name">梦想屿</span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
@@ -50,7 +49,7 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
+      <section data-reveal class="page-hero">
         <div class="container">
           <h1>玩法介绍</h1>
           <p class="page-hero-desc">三种肉鸽模式 × 一座常驻梦海大世界 × 每季一段旅程。</p>
@@ -58,7 +57,7 @@
       </section>
 
       <!-- 即时性肉鸽三模式 -->
-      <section class="section">
+      <section data-reveal class="section">
         <div class="container">
           <h2 class="section-title">即时性肉鸽 · 三大模式</h2>
           <p class="section-lead">
@@ -85,7 +84,7 @@
       </section>
 
       <!-- 常驻大世界 -->
-      <section class="section section-alt">
+      <section data-reveal class="section section-alt">
         <div class="container">
           <h2 class="section-title">常驻梦海大世界</h2>
           <p class="section-lead">
@@ -95,7 +94,7 @@
       </section>
 
       <!-- 赛季制 -->
-      <section class="section">
+      <section data-reveal class="section">
         <div class="container">
           <h2 class="section-title">赛季制旅程</h2>
           <p class="section-lead">
@@ -104,7 +103,7 @@
         </div>
       </section>
 
-      <section class="cta">
+      <section data-reveal class="cta">
         <div class="container cta-inner">
           <h2>心动了？现在就出发</h2>
           <p>服务器地址：<code class="copyable">dreamisle.top:25590</code>（Java 版 1.21.4），填写申请即可等待白名单开通。</p>
@@ -136,6 +135,7 @@
     </footer>
 
     <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/motion.js" defer></script>
     <script src="./scripts/theme.js" defer></script>
     <script src="./scripts/sfx.js" defer></script>
   </body>

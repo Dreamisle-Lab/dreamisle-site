@@ -14,11 +14,10 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1e" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e1" />
-    <link rel="preload" href="./fonts/PixelifySans[wght].ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" href="./img/logo-dreamisle-cn.png" />
-    <link rel="stylesheet" href="./fonts/fonts.css" />
-    <link rel="stylesheet" crossorigin href="./assets/main-D_ZM3RA1.css">
+    <link rel="preload" href="./assets/PixelifySans_wght_-lrcDQVzA.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./assets/fusion-pixel-12px-proportional-zh_hans.otf-GgeyiBsk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="./assets/logo-dreamisle-cn-BMrFt0RX.png" />
+    <link rel="stylesheet" crossorigin href="./assets/main-5uBW1cW0.css">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -26,7 +25,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="./index.html">
-          <img src="./img/logo-dreamisle-cn.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
+          <img src="./assets/logo-dreamisle-cn-BMrFt0RX.png" alt="梦想屿 LOGO：梦海上空的悬浮方块岛与「梦想屿」字样" width="40" height="40" />
           <span class="brand-name">梦想屿</span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
@@ -47,14 +46,14 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
+      <section data-reveal class="page-hero">
         <div class="container">
           <h1>加入我们</h1>
           <p class="page-hero-desc">填写下面的入驻申请，管理员审核后会通过你留下的联系方式开通白名单。</p>
         </div>
       </section>
 
-      <section class="section">
+      <section data-reveal class="section">
         <div class="container form-container">
           <p class="form-note">
             💡 提示：在线提交需启动后端服务（本地开发运行 <code>npm run dev:all</code>）；直接双击打开本页时无法连接后端，但表单校验交互可正常体验。
@@ -197,6 +196,7 @@
     </footer>
 
     <script src="./scripts/main.js" defer></script>
+    <script src="./scripts/motion.js" defer></script>
     <script src="./scripts/form.js" defer></script>
     <script src="./scripts/theme.js" defer></script>
     <script src="./scripts/sfx.js" defer></script>
