@@ -24,13 +24,17 @@
 
   let sfxEnabled = readPref(STORAGE.sfx, 'on') === 'on'
   let bgmEnabled = readPref(STORAGE.bgm, 'on') === 'on'
-  let volume = Math.min(100, Math.max(0, Number(readPref(STORAGE.volume, '40')) || 40))
+  // 默认音量 70%（第十一轮：原 40% 经平方曲线衰减后整体响度偏低；顺带修复用户存 0 被误判回默认的边界问题）
+  const DEFAULT_VOLUME = 70
+  const storedVolume = Number(readPref(STORAGE.volume, String(DEFAULT_VOLUME)))
+  let volume = Number.isFinite(storedVolume) ? Math.min(100, Math.max(0, storedVolume)) : DEFAULT_VOLUME
 
   // ---- 音频图（首次手势时惰性创建） ----
   let ctx = null
   let unlocked = false
-  let masterGain = null // 总音量：所有声音经此输出
+  let masterGain = null // 总音量：所有声音经此输出（线性曲线，硬顶 0.5 防爆音）
   let sfxBus = null
+  let sfxFilter = null // 音效总线低通：削减方波高次谐波刺耳感，截止频率随音量联动
   let bgmBus = null // 兼作 BGM 淡入淡出节点
   let bgmIn = null // BGM 输入端 → 低通/延迟链
   let padNodes = []
@@ -40,17 +44,26 @@
   let idleFaded = false // 是否因 30s 无交互已自动淡出
   let lastInteractionAt = Date.now()
 
-  const BGM_BASE_GAIN = 0.13 // ≈ -18dB 感知量级，绝不盖过交互反馈
+  // BGM 总线基础增益（第十一轮上调）：配合默认音量 70% 的线性总音量 ≈0.35，
+  // 稳态输出 ≈0.11（≈ -19dB）——安静垫底不抢交互反馈；淡变/降音等护栏时间常数不变。
+  const BGM_BASE_GAIN = 0.32
   const TOGGLE_TAU = 0.35 // 开关切换 ~1s 淡变
   const FADEIN_TAU = 0.8 // 首次解锁 ~2.5-3s 淡入
+  const MASTER_HARD_CAP = 0.5 // 总音量硬顶：最坏叠加（双音点击 + BGM）仍远低于削波点
 
   const UNLOCK_HINT = '浏览器要求先与页面交互一次才能出声'
 
   /* ---------- 音量 ---------- */
   function applyMaster(instant) {
     if (!ctx || !masterGain) return
-    const g = Math.pow(volume / 100, 2) * 0.9 // 感知曲线
+    // 第十一轮：平方曲线（原）在常用音量段衰减过狠，改线性并硬顶 0.5；
+    // 同时让音效低通截止随音量联动——越响越收高频，保护外放听感。
+    const g = Math.min(MASTER_HARD_CAP, (volume / 100) * MASTER_HARD_CAP)
     masterGain.gain.setTargetAtTime(g, ctx.currentTime, instant ? 0.01 : 0.06)
+    if (sfxFilter) {
+      const cutoff = 3400 - volume * 10 // 3400Hz（静音段）→ 2400Hz（满音量）
+      sfxFilter.frequency.setTargetAtTime(cutoff, ctx.currentTime, 0.05)
+    }
   }
 
   /* ---------- BGM 增益目标（开关 / 后台降音 / 闲置淡出三态合成） ---------- */
@@ -175,14 +188,16 @@
     const now = performance.now()
     if (now - lastHoverAt < 150) return
     lastHoverAt = now
-    blip(520, 0.03, 0.018)
+    blip(520, 0.03, 0.045) // 悬停轻响：低增益保持点缀感
   })
 
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null
     if (!target) return
-    blip(880, 0.04, 0.03)
-    blip(440, 0.06, 0.03, 0.05)
+    // 第十一轮上调：默认总音量下点击双音实际输出 ≈-27dB，「听得清但不炸」；
+    // 高次谐波已由音效总线低通收敛
+    blip(880, 0.04, 0.13)
+    blip(440, 0.06, 0.13, 0.05)
   })
 
   /* ---------- 首次手势解锁：必须在手势回调内同步创建 AudioContext（iOS 要求） ---------- */
@@ -198,9 +213,15 @@
     }
     masterGain = ctx.createGain()
     masterGain.connect(ctx.destination)
+    // 音效链：blip → sfxBus → 低通（去方波刺耳谐波）→ 总音量
+    sfxFilter = ctx.createBiquadFilter()
+    sfxFilter.type = 'lowpass'
+    sfxFilter.frequency.value = 3400 - volume * 10
+    sfxFilter.Q.value = 0.5
     sfxBus = ctx.createGain()
     sfxBus.gain.value = 1
-    sfxBus.connect(masterGain)
+    sfxBus.connect(sfxFilter)
+    sfxFilter.connect(masterGain)
     bgmBus = ctx.createGain()
     bgmBus.gain.value = 0.0001
     bgmBus.connect(masterGain)
@@ -270,6 +291,18 @@
     slider.step = '5'
     slider.value = String(volume)
     slider.setAttribute('aria-label', '主音量')
+    // 每 10% 一档刻度（支持 datalist 刻线的浏览器可见）+ 百分比数字标注更直观
+    const ticks = document.createElement('datalist')
+    ticks.id = 'vol-ticks'
+    for (let v = 0; v <= 100; v += 10) {
+      const opt = document.createElement('option')
+      opt.value = String(v)
+      ticks.appendChild(opt)
+    }
+    slider.setAttribute('list', 'vol-ticks')
+    const volLabel = document.createElement('span')
+    volLabel.className = 'audio-vol-label'
+    volLabel.textContent = volume + '%'
 
     const syncChips = () => {
       sfxBtn.classList.toggle('is-on', sfxEnabled)
@@ -287,7 +320,7 @@
       sfxEnabled = !sfxEnabled
       writePref(STORAGE.sfx, sfxEnabled ? 'on' : 'off')
       syncChips()
-      if (sfxEnabled) blip(660, 0.07) // 开启提示音（若已解锁）
+      if (sfxEnabled) blip(660, 0.07, 0.12) // 开启提示音（若已解锁）
     })
 
     bgmBtn.addEventListener('click', () => {
@@ -303,11 +336,12 @@
 
     slider.addEventListener('input', () => {
       volume = Number(slider.value) || 0
+      volLabel.textContent = volume + '%'
       writePref(STORAGE.volume, String(volume))
       applyMaster(false)
     })
 
-    group.append(sfxBtn, bgmBtn, slider)
+    group.append(ticks, sfxBtn, bgmBtn, slider, volLabel)
     themeBtn.before(group)
   }
 
@@ -335,6 +369,12 @@
     },
     getBgmBusGain() {
       return bgmBus ? bgmBus.gain.value : null
+    },
+    getMasterGainValue() {
+      return masterGain ? masterGain.gain.value : null
+    },
+    getSfcCutoff() {
+      return sfxFilter ? sfxFilter.frequency.value : null
     },
   }
 })()
