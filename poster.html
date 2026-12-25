@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>我的世界 · 梦想屿服务器 —— QQ 群分享海报（1080×1440）</title>
+    <!--
+      运营素材：QQ 群分享海报（第十六轮，参考用户提供的豆包设计稿语言）。
+      用法：浏览器打开本文件 → 截图导出 1080×1440 PNG 发群公告即可（无需构建）。
+      QR 图芯固定浅底深码；如需换风格，重跑 npm run qr:generate 后重新截图。
+    -->
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <style>
+      :root {
+        --grass-light: #7ec850;
+        --grass: #5d9c3b;
+        --sea-950: #070b1e;
+        --parchment: #f7f1e1;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      /* html 背景与海报底色一致：截图工具连视口留白一起截时也无接缝 */
+      html { background: #0c1226; }
+      body {
+        width: 1080px;
+        height: 1440px;
+        overflow: hidden;
+        position: relative;
+        font-family: 'Fusion Pixel 12px Proportional', 'Pixelify Sans', sans-serif;
+        color: #eef1ff;
+        /* 深色木板底（参考图观感）+ 梦海夜空调子 */
+        background:
+          repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 96px),
+          radial-gradient(1200px 500px at 50% -8%, rgba(155, 93, 229, .14), transparent 60%),
+          #0c1226;
+      }
+
+      /* ---- 像素星点装饰 ---- */
+      .star { position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,.8); image-rendering: pixelated; }
+      .star.dim { opacity: .45; width: 3px; height: 3px; }
+
+      /* ---- 顶部小字与大标题 ---- */
+      .kicker {
+        text-align: center; margin-top: 64px;
+        font-size: 30px; letter-spacing: .3em; color: var(--grass-light);
+      }
+      h1 {
+        text-align: center; margin-top: 28px;
+        font-size: 76px; font-weight: 400; letter-spacing: .08em; color: #fff;
+        text-shadow: 5px 5px 0 rgba(0,0,0,.55);
+      }
+      h1 .isle { display: block; margin-top: 26px; font-size: 64px; color: var(--grass-light); text-shadow: 4px 4px 0 rgba(0,0,0,.5); }
+      .sub { text-align: center; margin-top: 34px; font-size: 34px; letter-spacing: .2em; color: #c3cbec; }
+
+      /* ---- 像素 XP 条 ---- */
+      .xp-bar {
+        width: 760px; height: 26px; margin: 40px auto 0;
+        border: 3px solid #060a18; background: #1a2140;
+        display: flex; gap: 3px; padding: 3px;
+      }
+      .xp-bar i { flex: 1; background: var(--grass); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.4); }
+      .xp-bar i:nth-child(-n+8) { background: var(--grass-light); }
+
+      /* ---- QR 卡片：相框已烘入 PNG（草皮顶+泥土侧底），这里只做布局与投影 ---- */
+      .qr-card {
+        width: 720px; margin: 46px auto 0; position: relative; text-align: center;
+      }
+      .qr-inner img { width: 600px; height: 600px; image-rendering: pixelated; display: block; margin: 0 auto; filter: drop-shadow(0 14px 34px rgba(0,0,0,.5)); }
+      .corner-dots { position: absolute; width: 10px; height: 10px; background: #3a2c11; }
+
+      /* ---- 底部文字 + 装饰带 ---- */
+      .cta { text-align: center; margin-top: 54px; font-size: 52px; letter-spacing: .12em; color: #fff; text-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+
+      .deco-row { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; justify-content: center; align-items: center; gap: 64px; }
+      .hearts { display: flex; gap: 14px; }
+      .heart svg, .tnt svg, .diamond svg { width: 52px; height: 52px; shape-rendering: crispEdges; image-rendering: pixelated; display: block; }
+
+      /* ---- 底部草地带（锯齿草沿 SVG）---- */
+      .grass-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; }
+      .grass-strip svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+
+      /* 侧边悬浮方块装饰 */
+      .block-dirt { position: absolute; left: 56px; top: 92px; width: 84px; height: 84px; image-rendering: pixelated; }
+      .creeper-face { position: absolute; right: 56px; top: 108px; width: 84px; height: 84px; shape-rendering: crispEdges; }
+    </style>
+  </head>
+  <body>
+    <!-- 像素星点 -->
+    <span class="star" style="left:9%;top:16%"></span><span class="star dim" style="left:22%;top:30%"></span>
+    <span class="star dim" style="left:88%;top:22%"></span><span class="star" style="left:76%;top:41%"></span>
+    <span class="star dim" style="left:12%;top:56%"></span><span class="star" style="left:90%;top:64%"></span>
+    <span class="star dim" style="left:30%;top:78%"></span><span class="star" style="left:64%;top:12%"></span>
+
+    <!-- 侧边 MC 装饰：泥土方块 / Creeper -->
+    <svg class="block-dirt" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10" fill="#79553a"/>
+      <g fill="#5c4030"><rect x="3" y="6" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/></g>
+      <rect x="1" y="1" width="10" height="3" fill="#5d9c3b"/>
+      <rect x="1" y="1" width="10" height="1" fill="#7ec850"/>
+      <g fill="#5d9c3b"><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="2" height="1"/></g>
+    </svg>
+    <svg class="creeper-face" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10" fill="#5d9c3b"/>
+      <g fill="#7ec850"><rect x="1" y="1" width="4" height="2"/><rect x="9" y="6" width="2" height="3"/></g>
+      <g fill="#0e1f0c"><rect x="3" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="5" y="5" width="2" height="3"/><rect x="4" y="6" width="1" height="3"/><rect x="7" y="6" width="1" height="3"/></g>
+    </svg>
+
+    <p class="kicker">MINECRAFT SERVER</p>
+    <h1>我的世界<span class="isle">梦想屿服务器</span></h1>
+    <p class="sub">QQ 群 · 扫码加入</p>
+
+    <!-- 像素 XP 条 -->
+    <div class="xp-bar" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <!-- QR 卡片：草方块相框由 PNG 自身提供（单一来源），海报侧只留布局 -->
+    <div class="qr-card">
+      <div class="qr-inner">
+        <img src="./img/qq-group-qr.png" alt="梦想屿 QQ 群邀请二维码，扫码加入" width="600" height="600" />
+      </div>
+    </div>
+
+    <p class="cta">扫码加入群聊</p>
+
+    <!-- 底部装饰：钻石 / 爱心 ×3 / TNT -->
+    <div class="deco-row">
+      <span class="diamond"><svg viewBox="0 0 12 12" aria-hidden="true"><g fill="#4fd8d8"><rect x="5" y="1" width="2" height="1"/><rect x="3" y="2" width="6" height="1"/><rect x="2" y="3" width="8" height="2"/><rect x="3" y="5" width="6" height="2"/><rect x="4" y="7" width="4" height="1"/><rect x="5" y="8" width="2" height="1"/></g><rect x="4" y="3" width="2" height="2" fill="#b8f4f0"/></svg></span>
+      <span class="hearts">
+        <span class="heart"><svg viewBox="0 0 12 12" aria-hidden="true"><g fill="#e0453f"><rect x="2" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="1" y="3" width="10" height="3"/><rect x="2" y="6" width="8" height="2"/><rect x="3" y="8" width="6" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="5" y="10" width="2" height="1"/></g><rect x="2" y="3" width="2" height="1" fill="#ff8a80"/></svg></span>
+        <span class="heart"><svg viewBox="0 0 12 12" aria-hidden="true"><g fill="#e0453f"><rect x="2" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="1" y="3" width="10" height="3"/><rect x="2" y="6" width="8" height="2"/><rect x="3" y="8" width="6" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="5" y="10" width="2" height="1"/></g><rect x="2" y="3" width="2" height="1" fill="#ff8a80"/></svg></span>
+        <span class="heart"><svg viewBox="0 0 12 12" aria-hidden="true"><g fill="#e0453f"><rect x="2" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="1" y="3" width="10" height="3"/><rect x="2" y="6" width="8" height="2"/><rect x="3" y="8" width="6" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="5" y="10" width="2" height="1"/></g><rect x="2" y="3" width="2" height="1" fill="#ff8a80"/></svg></span>
+      </span>
+      <span class="tnt"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#c73a35"/><rect x="1" y="1" width="10" height="2" fill="#e8ddd0"/><rect x="1" y="9" width="10" height="2" fill="#e8ddd0"/><g fill="#241a12"><rect x="3" y="4" width="1" height="4"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="4" width="1" height="4"/><rect x="7" y="4" width="2" height="1"/><rect x="8" y="5" width="1" height="2"/><rect x="7" y="7" width="2" height="1"/></g></svg></span>
+    </div>
+
+    <!-- 底部草地带：锯齿草沿 + 泥土 -->
+    <div class="grass-strip" aria-hidden="true">
+      <svg viewBox="0 0 540 42" preserveAspectRatio="none">
+        <rect x="0" y="18" width="540" height="24" fill="#79553a"/>
+        <g fill="#5c4030"><rect x="40" y="26" width="6" height="6"/><rect x="150" y="30" width="6" height="6"/><rect x="280" y="24" width="6" height="6"/><rect x="400" y="32" width="6" height="6"/><rect x="490" y="25" width="6" height="6"/></g>
+        <rect x="0" y="10" width="540" height="10" fill="#5d9c3b"/>
+        <g fill="#7ec850">
+          <rect x="8" y="2" width="6" height="10"/><rect x="30" y="6" width="6" height="6"/><rect x="54" y="0" width="6" height="12"/>
+          <rect x="80" y="4" width="6" height="8"/><rect x="104" y="1" width="6" height="11"/><rect x="130" y="5" width="6" height="7"/>
+          <rect x="156" y="2" width="6" height="10"/><rect x="182" y="6" width="6" height="6"/><rect x="206" y="0" width="6" height="12"/>
+          <rect x="232" y="4" width="6" height="8"/><rect x="258" y="1" width="6" height="11"/><rect x="284" y="5" width="6" height="7"/>
+          <rect x="310" y="2" width="6" height="10"/><rect x="334" y="6" width="6" height="6"/><rect x="360" y="0" width="6" height="12"/>
+          <rect x="386" y="4" width="6" height="8"/><rect x="412" y="1" width="6" height="11"/><rect x="438" y="5" width="6" height="7"/>
+          <rect x="464" y="2" width="6" height="10"/><rect x="490" y="6" width="6" height="6"/><rect x="516" y="1" width="6" height="11"/>
+        </g>
+      </svg>
+    </div>
+  </body>
+</html>
