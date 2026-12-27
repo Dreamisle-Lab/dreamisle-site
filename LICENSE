@@ -1,0 +1,20 @@
+Copyright (c) 2026 Dreamisle Lab（梦想屿）. All Rights Reserved.
+
+除非本文件中另有明确声明，本网站的名称与品牌标识（梦想屿 / Dreamisle）、
+页面文案、视觉设计、图标与图片素材的版权归 Dreamisle Lab 所有。
+
+未经版权方书面许可，不得复制、分发或将上述素材用于商业用途。
+以浏览、收藏、分享页面链接为目的的个人使用不受限制。
+
+────────────────────────────────────────
+
+第三方组件声明（随构建产物分发）：
+
+1. 字体（fonts/ 目录）——遵循 SIL Open Font License 1.1，许可证全文见：
+   - fonts/OFL-FusionPixel.txt（Fusion Pixel / 缝合像素）
+   - fonts/OFL-PixelifySans.txt（Pixelify Sans）
+
+2. 其余第三方依赖及许可证以源码仓 Dreamisle-Lab/website 的
+   package-lock.json 锁定版本为准，各自许可证随对应 npm 包分发。
+
+授权申请或版权问题，请通过官网「加入我们」页联系 Dreamisle Lab 团队。
